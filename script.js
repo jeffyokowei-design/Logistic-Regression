@@ -55,15 +55,15 @@ function weightNames() {
   return Array.from({ length: state.featureCount }, (_, index) => `W${index + 1}`);
 }
 
-function formatNumber(value, digits = 6) {
-  if (!Number.isFinite(value)) return "0.000000";
+function formatNumber(value, digits = 3) {
+  if (!Number.isFinite(value)) return "0.000";
   const fixed = value.toFixed(digits);
   return Object.is(Number(fixed), -0) ? (0).toFixed(digits) : fixed;
 }
 
 function formatCompact(value) {
   if (!Number.isFinite(value)) return "0";
-  const fixed = value.toFixed(6).replace(/\.?0+$/, "");
+  const fixed = value.toFixed(3).replace(/\.?0+$/, "");
   return fixed === "-0" ? "0" : fixed;
 }
 
